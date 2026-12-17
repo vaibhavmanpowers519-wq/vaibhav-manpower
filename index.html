@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+function showPage(p){
+  var pages = document.querySelectorAll('.page');
+  for(var i=0;i<pages.length;i++){ pages[i].style.display='none'; }
+  var t = document.getElementById('page-'+p);
+  if(t){ t.style.display='block'; }
+  window.scrollTo(0,0);
+}
+function openModal(id){ document.getElementById(id).style.display='block'; }
+function closeModal(id){ document.getElementById(id).style.display='none'; }
+function toggleLang(){ var m=document.getElementById('langMenu'); m.style.display=m.style.display=='block'?'none':'block'; }
+function changeLang(l){
+  document.getElementById('langLabel').textContent = l=='hi'?'हिन्दी':l=='mr'?'मराठी':'English';
+  document.getElementById('langMenu').style.display='none';
+  if(!window.LANG || !window.LANG[l]) return;
+  document.querySelectorAll('[data-lang]').forEach(function(el){
+    var k=el.getAttribute('data-lang');
+    if(window.LANG[l][k]) el.textContent=window.LANG[l][k];
+  });
+}
+</script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vaibhav Manpower Services | Mumbai</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{line-height:1.6}
+.topbar{background:#0A2540;color:#fff;padding:8px 5%;display:flex;justify-content:space-between;font-size:13px;flex-wrap:wrap}
+header{background:#fff;padding:10px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;box-shadow:0 2px 10px rgba(0,0,0,.1);z-index:100}
+.logo img{height:58px}.nav-right{display:flex;align-items:center;gap:10px}nav a{margin-left:15px;text-decoration:none;color:#0A2540;font-weight:700;font-size:14px;cursor:pointer}
+.lang-box{position:relative}.lang-btn{background:#fff;border:1.5px solid #0A2540;color:#0A2540;padding:8px 12px;border-radius:20px;cursor:pointer;font-weight:800}
+.lang-menu{display:none;position:absolute;right:0;top:38px;background:#fff;border:1px solid #ddd;border-radius:8px;min-width:150px;z-index:999;box-shadow:0 5px 20px rgba(0,0,0,.2)}
+.lang-menu button{display:block;width:100%;text-align:left;padding:12px;border:none;background:#fff;cursor:pointer}
+.lang-menu button:hover{background:#F5A623}
+.btn{background:#F5A623;color:#000;padding:11px 20px;border-radius:5px;text-decoration:none;font-weight:800;display:inline-block;border:none;cursor:pointer}
+.btn-blue{background:#0A2540;color:#fff}
+.hero{background:#0A2540;color:#fff;padding:55px 5%;display:flex;gap:30px;flex-wrap:wrap}.hero-left{flex:2;min-width:300px}.hero h1{font-size:42px;line-height:1.1;margin:15px 0}
+.reg-box{background:#fff;color:#0A2540;padding:20px;border-radius:12px;min-width:300px;flex:1}
+.reg-card{border:2px solid #eee;border-radius:10px;padding:16px;margin:12px 0;cursor:pointer}.reg-card.blue{border-left:6px solid #0A2540}.reg-card.yellow{border-left:6px solid #F5A623}.reg-card p{font-size:13px;color:#555}
+.go{background:#0A2540;color:#fff;padding:8px 14px;border-radius:5px;display:inline-block;margin-top:8px;font-size:13px;font-weight:800}.yellow .go{background:#F5A623;color:#000}
+.trust{background:#F5A623;padding:14px 5%;display:flex;justify-content:space-between;flex-wrap:wrap;font-weight:800;font-size:14px}
+.section{padding:55px 5%}.section h2{text-align:center;color:#0A2540;font-size:30px}.section p.sub{text-align:center;max-width:650px;margin:10px auto 30px;color:#555}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}.card{border:1px solid #eee;border-radius:10px;padding:22px}
+.stats{background:#0A2540;color:#fff;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:35px 5%}.stats b{font-size:30px;color:#F5A623;display:block}
+.contact{background:#0A2540;color:#fff;text-align:center}.contact a{color:#F5A623;font-size:22px;font-weight:900;text-decoration:none;display:block;margin:8px 0}
+.owner-bar{background:#F5A623;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.owner-bar button{background:#0A2540;color:#fff;border:none;padding:10px 18px;border-radius:5px;font-weight:800;cursor:pointer}
+footer{background:#071A2E;color:#ccc;text-align:center;padding:18px;font-size:13px}
+.whatsapp{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;padding:14px 18px;border-radius:50px;text-decoration:none;font-weight:800}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);z-index:500;overflow:auto}.modal-box{background:#fff;max-width:580px;margin:30px auto;padding:26px;border-radius:12px;position:relative}.close{position:absolute;right:15px;top:8px;font-size:28px;cursor:pointer}
+.page{display:none}.page.active{display:block}
+.form-box{max-width:600px;margin:30px auto;background:#fff;padding:28px;border-radius:12px;box-shadow:0 5px 20px rgba(0,0,0,.1)}
+.form-box label{font-size:13px;font-weight:700;color:#0A2540}.form-box input,.form-box select,.form-box textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:6px}
+.back{display:inline-block;margin-top:15px;text-decoration:none;color:#0A2540;font-weight:700;cursor:pointer}
+.call-row{display:flex;gap:10px;margin:12px 0}.call-row a{flex:1;text-align:center;padding:14px;border-radius:8px;text-decoration:none;font-weight:800}
+.opt{font-size:11px;color:#888;font-weight:400}
+@media(max-width:600px){.hero h1{font-size:30px} nav{display:none} .stats{grid-template-columns:repeat(2,1fr)} .call-row{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="topbar"><div data-lang="top_left">📍 Ghatkopar (W), Mumbai - Serving All India</div><div>📞 90760 23862 | 89283 79670</div></div>
+<header>
+<div class="logo" onclick="showPage('home')" style="cursor:pointer"><img src="logo.jpg" alt="Vaibhav Manpower Services"></div>
+<div><div style="font-size:22px;font-weight:900;color:#000;line-height:1;">VAIBHAV MANPOWER</div><div style="font-size:12px;font-weight:800;color:#000;letter-spacing:2px;">SERVICES • SINCE 2016</div></div>
+<nav><a onclick="showPage('home')" data-lang="nav_home">Home</a><a onclick="showPage('home');document.getElementById('services').scrollIntoView()" data-lang="nav_services">Services</a><a onclick="openModal('callModal')" data-lang="nav_contact">Contact</a></nav>
+<div class="lang-box"><button class="lang-btn" onclick="toggleLang()">🌐 <span id="langLabel">English</span> ▼</button><div class="lang-menu" id="langMenu"><button onclick="changeLang('en')">🇬🇧 English</button><button onclick="changeLang('hi')">🇮🇳 हिन्दी</button><button onclick="changeLang('mr')">🇮🇳 मराठी</button></div></div>
+<button class="btn" onclick="openModal('callModal')" data-lang="call_now">📞 CALL NOW</button>
+</div>
+</header>
+
+<div id="page-home" class="page active">
+<div class="hero">
+<div class="hero-left">
+<span style="background:#F5A623;color:#000;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:800" data-lang="badge">★ TRUSTED SINCE 2016 • MUMBAI • ALL INDIA</span>
+<h1 data-lang="hero_title">Right Manpower, Right Time, Right Site.</h1>
+<p data-lang="hero_sub">Vaibhav Manpower Services - Mumbai's most trusted manpower company. From Construction to Facility Management, we provide verified, trained and experienced workforce - with deployment within 24 hours.</p>
+<button class="btn" onclick="openModal('callModal')" data-lang="call_btn">📞 90760 23862 - Call Now</button>
+<a class="btn btn-blue" href="https://wa.me/919076023862" data-lang="whatsapp_btn">Chat on WhatsApp →</a>
+</div>
+<div class="reg-box">
+<h3 style="text-align:center" data-lang="reg_title">Register Now - Free</h3>
+<p style="text-align:center;font-size:13px;color:#555" data-lang="reg_sub">Choose your type - Client or Worker</p>
+<div class="reg-card blue" onclick="showPage('client')">
+<h3 data-lang="client_t">🏢 1. Registration For Client</h3>
+<p data-lang="client_p">If you need workers for your site / office / factory - Register here. We will call you in 10 minutes with quote.</p><span class="go" data-lang="client_btn">Register As Client →</span>
+</div>
+<div class="reg-card yellow" onclick="showPage('worker')">
+<h3 data-lang="worker_t">👷 2. Registration For Worker</h3>
+<p data-lang="worker_p">If you want work - Mason, Helper, Housekeeping, Security, Driver - Register here. We will call you for work.</p><span class="go" data-lang="worker_btn">Register As Worker →</span>
+</div>
+<p style="font-size:11px;text-align:center;color:#888" data-lang="reg_note">No Advance • No Hidden Charges • 100% Free</p>
+</div>
+</div>
+<div class="trust"><span data-lang="t1">✔ Aadhar + Police Verified</span><span data-lang="t2">✔ PF / ESI Compliant</span><span data-lang="t3">✔ Quick Deployment - 24 Hrs</span><span data-lang="t4">✔ Pan India - 28+ States</span></div>
+<div class="section" id="services"><h2 data-lang="services_title">Our Services - Everything At One Place</h2><p class="sub" data-lang="services_sub">One call for complete manpower - Small work or 100 workers project.</p>
+<div class="grid">
+<div class="card"><h3 data-lang="s1_t">🏗️ Construction Labour Supply</h3><p data-lang="s1_p">Mason, Helper, Bar Bender, Centering, Shuttering, Plaster, Marble, Tiling, Painter - All available.</p><b data-lang="s1_b">Rate: ₹500 / Day onwards</b></div>
+<div class="card"><h3 data-lang="s2_t">🏢 Facility Management</h3><p data-lang="s2_p">Complete maintenance for Building, Office, Mall, Hospital, School, Factory - Housekeeping + Security + Helper + Gardening in one contract.</p><b data-lang="s2_b">Monthly AMC Available</b></div>
+<div class="card"><h3 data-lang="s3_t">🧹 Housekeeping Staff</h3><p data-lang="s3_p">Trained, uniformed staff for Office, Hospital, School, Mall, Society. Daily cleaning, deep cleaning, pantry boy.</p><b data-lang="s3_b">Verified & Trained Staff</b></div>
+<div class="card"><h3 data-lang="s4_t">🛡️ Security Guard Services</h3><p data-lang="s4_p">Day / Night Guard, Site Guard, Gate Keeper. Police Verified, 12 Hrs Duty, Uniform + Torch.</p><b data-lang="s4_b">24x7 Available</b></div>
+<div class="card"><h3 data-lang="s5_t">🏭 Factory / Warehouse Manpower</h3><p data-lang="s5_p">Loading, Unloading, Packing, Helper, Operator, Supervisor - 10 to 100 workers at once.</p><b data-lang="s5_b">Shift Wise Manpower</b></div>
+<div class="card"><h3 data-lang="s6_t">🚛 Transport & Hyva Labour</h3><p data-lang="s6_p">Heavy Driver, Helper, Site Labour for Earth Work. Special team in Nagpur, Solapur, Pune.</p><b data-lang="s6_b">Urgent Deployment</b></div>
+</div></div>
+<div class="stats"><div><b>500+</b><span data-lang="st1">Workers Deployed</span></div><div><b>50+</b><span data-lang="st2">Happy Clients</span></div><div><b>120+</b><span data-lang="st3">Projects Completed</span></div><div><b>28+</b><span data-lang="st4">States Served</span></div></div>
+<div class="section contact"><h2 data-lang="contact_title">Need Labour? Call Now.</h2><p data-lang="contact_sub">Urgent requirement? Call even at night. Workers will reach site by morning.</p><a href="tel:9076023862">📞 90760 23862</a><a href="tel:8928379670">📞 89283 79670</a><a href="https://wa.me/919076023862" style="font-size:18px" data-lang="contact_wa">💬 Chat on WhatsApp →</a><p style="max-width:650px;margin:20px auto;line-height:1.8"><span data-lang="company_name">Vaibhav Manpower Services</span><br><b data-lang="address">Shop No. 42, A-Wing, Desai Hirachand Mahapalika Mandai, IT Mind Coaching Classes Lane, Near Ghatkopar Station, Ghatkopar (W), Mumbai - 400086</b><br><span data-lang="time">Time: 7 AM to 10 PM | All India Service</span></p><button class="btn" onclick="openModal('callModal')" data-lang="contact_btn">CALL NOW - FREE QUOTE</button></div>
+<div class="owner-bar"><div><b data-lang="owner_bar_t">👤 Meet The Owner - Vaibhav Upadhye</b><br><span data-lang="owner_bar_p" style="font-size:13px">Founder, Vaibhav Manpower Services - Direct baat karni hai toh yaha click karo</span></div><button onclick="openModal('ownerModal')" data-lang="owner_bar_btn">View Owner Details →</button></div>
+</div>
+
+<div id="page-client" class="page">
+<div style="background:#F2F4F7;padding:20px 5%">
+<div class="form-box">
+<h2 data-lang="c_title">🏢 Client Registration</h2>
+<p style="color:#555;font-size:14px" data-lang="c_sub">Need workers? Fill this form. We will call you in 10 minutes with Free Quote.</p>
+<form onsubmit="submitClient(event)">
+<label data-lang="c1">Full Name / Company Name *</label><input data-ph="c1_ph" placeholder="Ex: Ramesh Patil" required>
+<label data-lang="c2">Mobile Number *</label><input data-ph="c2_ph" placeholder="10 Digit Mobile Number" required>
+<label data-lang="c3">Email ID *</label><input type="email" data-ph="c3_ph" placeholder="Ex: ramesh@gmail.com" required>
+<label data-lang="c4">What Work Do You Need? *</label>
+<select><option data-lang="opt1">Construction Labour</option><option data-lang="opt2">Facility Management - Full Contract</option><option data-lang="opt3">Housekeeping Staff</option><option data-lang="opt4">Security Guard - 24x7</option><option data-lang="opt5">Factory / Warehouse Manpower</option></select>
+<label data-lang="c5">How Many Workers Required? *</label><input data-ph="c5_ph" placeholder="Ex: 20" required>
+<label data-lang="c6">Site Location *</label><input data-ph="c6_ph" placeholder="Ex: Ghatkopar, Mumbai" required>
+<label data-lang="c7">When Do You Need? *</label>
+<select><option data-lang="c7a">Urgent - Tomorrow Morning</option><option data-lang="c7b">Within 2-3 Days</option><option data-lang="c7c">Within 1 Week</option><option data-lang="c7d">Monthly Contract</option></select>
+<label data-lang="c8">Your Message</label><textarea data-ph="c8_ph" placeholder="Write full detail..."></textarea>
+<button class="btn" style="width:100%" data-lang="c_btn">SUBMIT - GET FREE QUOTE →</button>
+</form>
+<p style="text-align:center;margin-top:12px">📞 Direct Call: <b>90760 23862 | 89283 79670</b></p>
+<a class="back" onclick="showPage('home')">← Back To Home</a>
+</div>
+</div>
+</div>
+
+<div id="page-worker" class="page">
+<div style="background:#FFF8E1;padding:20px 5%">
+<div class="form-box">
+<h2 data-lang="w_title">👷 Worker Registration - Kaam Chahiye?</h2>
+<p style="color:#555;font-size:14px" data-lang="w_sub">Aapko kaam chahiye? Ye form bharo. Kaam aate hi hum call karenge. 100% Free.</p>
+<form onsubmit="submitWorker(event)">
+<label data-lang="w1">Full Name *</label><input data-ph="w1_ph" placeholder="Ex: Ram Kumar" required>
+<label data-lang="w2">Mobile Number *</label><input data-ph="w2_ph" placeholder="10 Digit Mobile Number" required>
+<label data-lang="w3">WhatsApp Number</label><input data-ph="w3_ph" placeholder="WhatsApp Number">
+<label data-lang="w4">Age</label><input data-ph="w4_ph" placeholder="Ex: 28">
+<label data-lang="w5">Home State / Village *</label>
+<select><option>Howrah, West Bengal</option><option>Bhubaneswar, Odisha</option><option>Bihar</option><option>Uttar Pradesh</option><option>Jharkhand</option><option>Maharashtra</option><option>Other</option></select>
+<label data-lang="w7">Which Role Are You Looking For? *</label>
+<select><option data-lang="wopt1">Mason / Mistri</option><option data-lang="wopt2">Helper / Mazdoor</option><option data-lang="wopt3">Bar Bender</option><option data-lang="wopt4">Centering / Shuttering</option><option data-lang="wopt5">Housekeeping</option><option data-lang="wopt6">Security Guard</option><option data-lang="wopt7">Driver - Heavy / Light</option><option data-lang="wopt8">Plumber / Electrician Helper</option><option data-lang="wopt9">Painter</option></select>
+<label data-lang="w6">Aadhar Card Number <span class="opt">(Optional)</span></label><input data-ph="w6_ph" placeholder="12 Digit Aadhar Number (Agar hai toh)">
+<label data-lang="w8">Work Experience *</label>
+<select><option data-lang="w8a">Fresher - First Time</option><option data-lang="w8b">1-2 Years</option><option data-lang="w8c">3-5 Years</option><option data-lang="w8d">5+ Years - Experienced</option></select>
+<label data-lang="w9">Where Did You Work Before?</label><input data-ph="w9_ph" placeholder="Ex: Lodha, Pune - 2 Years">
+<label data-lang="w10">Where Do You Want To Work? *</label>
+<label style="font-size:12px;color:#666" data-lang="w10_state">State *</label>
+<select required><option value="" data-lang="w10_state_ph">Select State</option><option>Maharashtra</option><option>West Bengal</option><option>Odisha</option><option>Bihar</option><option>Uttar Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Gujarat</option><option>Madhya Pradesh</option><option>Other</option></select>
+<label style="font-size:12px;color:#666" data-lang="w10_district">District *</label>
+<input data-ph="w10_district_ph" placeholder="Ex: Mumbai, Pune, Nagpur, Howrah" required>
+<label style="font-size:12px;color:#666" data-lang="w10_area">Area / Location</label>
+<input data-ph="w10_area_ph" placeholder="Ex: Ghatkopar, Andheri, Thane">
+<label data-lang="w11">Daily Salary Expectation?</label>
+<select><option>₹500 - ₹600 / Day</option><option>₹600 - ₹800 / Day</option><option>₹800 - ₹1000 / Day</option><option>₹1000+ / Day - Skilled</option></select>
+<button class="btn" style="width:100%;background:#0A2540;color:#fff" data-lang="w_btn">SUBMIT - REGISTER FOR WORK →</button>
+</form>
+<p style="text-align:center;margin-top:12px;font-size:13px;background:#E8F5E9;padding:10px;border-radius:8px" data-lang="w_note">Form bharte hi hum aapko call karenge. Kisi ko paisa mat dena - Registration Free hai.</p>
+<a class="back" onclick="showPage('home')">← Back To Home</a>
+</div>
+</div>
+</div>
+
+<footer><span data-lang="footer">© 2026 Vaibhav Manpower Services | Shop No. 42, Ghatkopar (W), Mumbai - 400086 | All Type Labour Supply - All India</span></footer>
+<a class="whatsapp" href="https://wa.me/919076023862" data-lang="whatsapp_float">💬 WhatsApp</a>
+
+<div class="modal" id="callModal"><div class="modal-box"><span class="close" onclick="closeModal('callModal')">×</span><div style="text-align:center"><h2 data-lang="call_title">📞 Call Us Now</h2><p style="color:#555;font-size:14px" data-lang="call_sub">Kisi bhi number pe click karo, direct call lag jayega.</p></div><div class="call-row"><a href="tel:9076023862" style="background:#0A2540;color:#fff">📞 <span data-lang="call1">Vaibhav - 90760 23862</span></a><a href="tel:8928379670" style="background:#F5A623;color:#000">📞 <span data-lang="call2">Office - 89283 79670</span></a></div><a href="https://wa.me/919076023862" style="display:block;background:#25D366;color:#fff;text-align:center;padding:14px;border-radius:8px;text-decoration:none;font-weight:800;margin:8px 0" data-lang="call_wa">💬 WhatsApp Pe Message Karo →</a><div style="background:#F8F9FA;padding:14px;border-radius:8px;font-size:13px;line-height:1.7"><b data-lang="call_addr_t">📍 Address:</b><br><span data-lang="address2">Shop No. 42, Ghatkopar (W), Mumbai - 400086</span></div></div></div>
+<div class="modal" id="ownerModal"><div class="modal-box"><span class="close" onclick="closeModal('ownerModal')">×</span><div style="text-align:center"><img src="logo.jpg" style="height:70px"><h2 data-lang="o_title">Vaibhav Upadhye</h2><p style="color:#F5A623;font-weight:800" data-lang="o_sub">Founder & Owner - Vaibhav Manpower Services</p></div><p data-lang="o_p1">Namaste! I am Vaibhav Upadhye, Founder of Vaibhav Manpower Services. I started this company with one thought - Every builder should get the right man at the right time, and every worker should get the right work with right payment.</p><p data-lang="o_p2">Today we serve 50+ clients in Mumbai, Solapur, Pune, Nagpur. Our own team comes from Howrah, Bhubaneswar, Bihar, UP. I personally check every big project.</p><div style="background:#F8F9FA;padding:15px;border-radius:8px"><b data-lang="o_direct">Want To Talk Directly?</b><br>📞 90760 23862 | 89283 79670<br>📧 info@vaibhavmanpower.com<br>📍 <span data-lang="address2">Shop No. 42, Ghatkopar (W), Mumbai - 400086</span></div><br><a class="btn" href="https://wa.me/919076023862" style="width:100%;text-align:center" data-lang="o_btn">Chat Directly On WhatsApp →</a></div></div>
+
+<script>
+var SHEET_URL = "https://script.google.com/macros/s/AKfycbz-mBuxMDaG_wbb_mqJNgX7wVFKCttAJCRchFKgmgXHr391792kYnjmImZi2fwst78t/exec";
+var LANG = {
+en:{top_left:"📍 Ghatkopar (W), Mumbai - Serving All India",nav_home:"Home",nav_services:"Services",nav_contact:"Contact",call_now:"📞 CALL NOW",badge:"★ TRUSTED SINCE 2016 • MUMBAI • ALL INDIA",hero_title:"Right Manpower, Right Time, Right Site.",hero_sub:"Vaibhav Manpower Services - Mumbai's most trusted manpower company. From Construction to Facility Management, we provide verified, trained and experienced workforce - with deployment within 24 hours.",call_btn:"📞 90760 23862 - Call Now",whatsapp_btn:"Chat on WhatsApp →",reg_title:"Register Now - Free",reg_sub:"Choose your type - Client or Worker",client_t:"🏢 1. Registration For Client",client_p:"If you need workers for your site / office / factory - Register here. We will call you in 10 minutes with quote.",client_btn:"Register As Client →",worker_t:"👷 2. Registration For Worker",worker_p:"If you want work - Mason, Helper, Housekeeping, Security, Driver - Regist
+</html>
